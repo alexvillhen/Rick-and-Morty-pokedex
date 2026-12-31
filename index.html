@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokédex Multiverso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header>
+  <h1>Pokédex Multiverso</h1>
+  <p class="sub">Personajes de Rick and Morty con sus estadísticas en barras.</p>
+</header>
+
+<div class="controls">
+  <input id="buscar" type="search" placeholder="Buscar personaje..." aria-label="Buscar personaje">
+  <select id="est" aria-label="Filtrar por estado">
+    <option value="">Todos los estados</option>
+    <option value="Alive">Vivo</option>
+    <option value="Dead">Muerto</option>
+    <option value="unknown">Desconocido</option>
+  </select>
+
+  <div class="menu" id="menu">
+    <button type="button" class="menu-btn" id="btnOrden" aria-expanded="false" aria-controls="panelOrden">
+      Ordenar por: <span id="etiquetaOrden">Número</span> ▾
+    </button>
+    <div class="panel" id="panelOrden" hidden>
+      <div class="seccion">
+        <p class="seccion-titulo">Criterio</p>
+        <label class="opcion"><input type="radio" name="criterio" value="id" checked> Número</label>
+        <label class="opcion"><input type="radio" name="criterio" value="nombre"> Nombre</label>
+        <label class="opcion"><input type="radio" name="criterio" value="promedio"> Promedio de stats</label>
+      </div>
+      <div class="seccion">
+        <p class="seccion-titulo">Estadísticas</p>
+        <div id="checks"></div>
+        <p class="hint">Marca una o más, ordénalas con las flechas (la primera tiene más jerarquía) y elige el sentido de cada una.</p>
+        <ol class="jerarquia" id="jerarquia"></ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="count" id="count"></p>
+<p id="status">Abriendo el portal...</p>
+<main class="grid" id="grid"></main>
+<p class="note">Las estadísticas son valores inferidos a partir de lo que dicen las wikis y de cómo se comportan los personajes en la serie. No son valores oficiales. Los personajes sin ficha definida reciben un valor estimado fijo.</p>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
